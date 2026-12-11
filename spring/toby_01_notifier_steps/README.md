@@ -173,6 +173,24 @@ java -cp out step1.Step1Main      # step2.Step2Main, step3.Step3Main, step4.Step
 
 **템플릿 메서드 · 팩토리 메서드 · 전략 패턴 구분 (이번 복습에서 정리).** 템플릿 메서드와 팩토리 메서드는 상속이라는 같은 구조(①)를 다른 관점에서 부른 이름이다(흐름 전체 / 그중 생성 빈칸). 전략 패턴은 조합이라는 다른 구조(③④)다. 컨텍스트 = 서비스, 전략 = `Sender` 구현, 클라이언트 = 골라 주는 쪽(`main`, ⑤에서는 팩토리).
 
+## 단계 6 (진행 중, 2026-12-11) — 스프링 컨테이너로 조립 (토비 1.5)
+
+5단계의 `NotifierFactory`에 `@Configuration`·`@Bean`을 붙여 설정 정보로 바꾸고, 애플리케이션 컨텍스트에서 서비스를 꺼내 쓴다. 출발 코드는 `src/step6/Step6Main.java`(5단계 복사 + 과제 1~6 표시). 스킬 트리 "훈련" 강도 첫 적용: 예측 → 판정 기준(R3은 본인 작성) → 실행 → 대조 → 일지.
+
+**예측 (1.5를 읽은 뒤 · 실행 전, 본인)**
+- P1. `getBean("orderService")`를 두 번 꺼내면 같은 객체인가 → 같다
+- P2. 실행하는 동안 `SmsSender`는 몇 번 만들어지나 → 1번
+- P3. `@Configuration`만 지우면 `SmsSender`는 몇 번 만들어지나 → (실행 전 숫자로 정함)
+
+**판정 기준**
+- R1. `order1 == order2` ⇔ P1
+- R2. `SmsSender.created == 1` ⇔ P2
+- R3. (본인 작성) ⇔ P3
+
+**실행 환경:** 집 미니 PC (JDK 21). 이 폴더에 `build.gradle.kts`를 두어 스프링 5.3을 받는다. `src/step1~6`을 그대로 소스 폴더로 쓴다.
+
+결과·대조·일지는 실행 뒤 채운다.
+
 ## 다음 / Next
 
 - 11번 `spring/toby_01_dao_separation`에서 같은 네 단계를 실제 DB 연결(UserDao)로 해 본다.
