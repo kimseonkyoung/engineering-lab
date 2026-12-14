@@ -15,6 +15,7 @@ This is not a finished project — it is **a place to collect small experiments 
 | `netty/` | Netty, 네트워크 I/O, 이벤트 루프 | Netty, network I/O, event loops |
 | `database/` | SQL, 인덱스, 트랜잭션 | SQL, indexes, transactions |
 | `ai/` | LLM, 에이전트, 추론/서빙 | LLMs, agents, inference/serving |
+| `harness/` | 에이전트 하네스를 재는 실험대 (하네스 자체는 별도 저장소) | Test bench measuring agent harnesses (the harness itself lives elsewhere) |
 | `cs/` | 운영체제, 네트워크, 자료구조/알고리즘 개념 | OS, networking, data structures/algorithms concepts |
 
 ### 경계 규칙 / Boundary rule
