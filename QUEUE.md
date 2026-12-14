@@ -47,6 +47,7 @@
 | 4 | 하네스 클라우드 줄: H0 → H1 → H3 → H4 → H2 | B2·B4 | 미니 PC 클로드 코드. 하네스 책 완독·깃시브 0.1판 뒤 |
 | 5 | M4 `ai/char_transformer` → M5 `ai/local_llm_inference` → M6 `ai/qlora_finetune` | F4~F6 | 여름방학. M5는 미니 PC CPU와 데스크톱 그래픽카드 비교 |
 | 6 | 하네스 로컬 줄: H1~H7을 로컬 모델(젬마·큐웬)로 | B2·B4 | M5 뒤 |
+| 7 | 내부 해석: I1 `ai/interp_logit_lens` → I2 `ai/interp_activation_patching` → I3 `ai/interp_scale_compare` | B5 | M4·M5 뒤, 데스크톱 그래픽카드(8GB). 2027년 안에 이어서 진행 |
 | 흥미 | `ai/ngram_entropy`, `java/thread_lifecycle` | F5·A1 | 여유가 있을 때 |
 
 ## 하네스 실험 운영 규칙
