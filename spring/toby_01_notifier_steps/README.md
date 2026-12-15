@@ -173,26 +173,117 @@ java -cp out step1.Step1Main      # step2.Step2Main, step3.Step3Main, step4.Step
 
 **템플릿 메서드 · 팩토리 메서드 · 전략 패턴 구분 (이번 복습에서 정리).** 템플릿 메서드와 팩토리 메서드는 상속이라는 같은 구조(①)를 다른 관점에서 부른 이름이다(흐름 전체 / 그중 생성 빈칸). 전략 패턴은 조합이라는 다른 구조(③④)다. 컨텍스트 = 서비스, 전략 = `Sender` 구현, 클라이언트 = 골라 주는 쪽(`main`, ⑤에서는 팩토리).
 
-## 단계 6 (진행 중, 2026-12-11) — 스프링 컨테이너로 조립 (토비 1.5)
+## 단계 6 (2026-12-11 출발, 2026-12-15 실행) — 스프링 컨테이너로 조립 (토비 1.5)
 
-5단계의 `NotifierFactory`에 `@Configuration`·`@Bean`을 붙여 설정 정보로 바꾸고, 애플리케이션 컨텍스트에서 서비스를 꺼내 쓴다. 출발 코드는 `src/step6/Step6Main.java`(5단계 복사 + 과제 1~6 표시). 스킬 트리 "훈련" 강도 첫 적용: 예측 → 판정 기준(R3은 본인 작성) → 실행 → 대조 → 일지.
+5단계의 `NotifierFactory`에 `@Configuration`·`@Bean`을 붙여 설정 정보로 바꾸고, 애플리케이션 컨텍스트에서 서비스를 꺼내 쓴다. 스킬 트리 "훈련" 강도 첫 적용: 예측 → 판정 기준(R3은 본인 작성) → 실행 → 대조 → 일지.
 
-**예측 (1.5를 읽은 뒤 · 실행 전, 본인)**
+### 환경
+
+| 항목 | 값 |
+|---|---|
+| 장소 | 회사 (폐쇄망), Eclipse, 일반 Java 프로젝트 |
+| JDK | 1.8.0_292 |
+| 스프링 | 4.3.25.RELEASE — spring-context·beans·core·aop·expression jar를 빌드 패스에 직접 연결 |
+| 로그 | jcl-over-slf4j 1.7.7 + slf4j-api 1.7.25 (바인딩 없음 → NOP, 경고 3줄만 출력) |
+
+집 미니 PC용 `build.gradle.kts`(스프링 5.3)도 남겨 둔다. `@Configuration`의 CGLIB 가로채기 동작은 4.3과 5.3이 같다.
+
+**환경 설정에서 막힌 것 (회사 폐쇄망)**
+- 메이븐 프로젝트 + 오프라인 모드: 프로젝트 위치를 워크스페이스 폴더 자체로 지정해 "overlaps the workspace location" → 하위 폴더로 해결. 그 뒤 `Cannot access central in offline mode`로 의존성 해결 실패 → 메이븐을 접고 jar 직접 연결로 전환.
+- 컴파일러 수준이 1.5 미만으로 잡혀 애노테이션에 오류 → 프로젝트 설정에서 1.8로 올림(빠른 수정의 "1.5로 바꾸기"는 누르지 않음).
+- 스프링 4는 시작하자마자 `org.apache.commons.logging.LogFactory`를 부른다. commons-logging이 없어 `NoClassDefFoundError`.
+  - **log4j**-over-slf4j는 `org.apache.log4j`용 다리라 소용없음. 필요한 것은 **jcl**-over-slf4j.
+  - jcl-over-slf4j만 넣으면 이번엔 `org.slf4j.LoggerFactory`가 없다고 실패 → slf4j-api를 같이 넣어 해결.
+  - 확인용 `SpringCheck`(빈 하나 꺼내기)로 환경을 먼저 검증한 뒤 본 실험에 들어감.
+
+### 예측 (1.5를 읽은 뒤 · 실행 전, 본인)
+
 - P1. `getBean("orderService")`를 두 번 꺼내면 같은 객체인가 → 같다
 - P2. 실행하는 동안 `SmsSender`는 몇 번 만들어지나 → 1번
-- P3. `@Configuration`만 지우면 `SmsSender`는 몇 번 만들어지나 → (실행 전 숫자로 정함)
+- P3. `@Configuration`만 지우면 `SmsSender`는 몇 번 만들어지나 → **2번**
 
-**판정 기준**
-- R1. `order1 == order2` ⇔ P1
-- R2. `SmsSender.created == 1` ⇔ P2
-- R3. (본인 작성) ⇔ P3
+### 판정 기준과 결과
 
-**실행 환경:** 집 미니 PC (JDK 21). 이 폴더에 `build.gradle.kts`를 두어 스프링 5.3을 받는다. `src/step1~6`을 그대로 소스 폴더로 쓴다.
+| 기준 | 실행 ① (`@Configuration` 있음) | 실행 ② (지움) |
+|---|---|---|
+| R1 `order1 == order2` ⇔ P1 | 통과 | 통과 |
+| R2 `SmsSender.count == 1` ⇔ P2 | 통과 | (끔) |
+| R3 `SmsSender.count == 2` ⇔ P3 (본인 작성) | — | **실패: 실제 3** |
 
-결과·대조·일지는 실행 뒤 채운다.
+```
+실행 ①                                 실행 ②
+SmsSender 생성 # 1                     SmsSender 생성 # 1
+[단계 6] [문자] 고객 / 주문이 …        SmsSender 생성 # 2
+[단계 6] [문자] 고객 / 결제가 …        SmsSender 생성 # 3
+통과 - 같다                            [단계 6] [문자] 고객 / 주문이 …
+통과 - 1번                             [단계 6] [문자] 고객 / 결제가 …
+                                       통과 - 같다
+                                       IllegalStateException: 판정 실패 - R3 2번
+```
+
+"생성" 줄이 서비스 메시지보다 먼저 찍혔다 → 빈은 `getBean` 때가 아니라 **컨텍스트를 만드는 순간** 미리 만들어진다.
+
+### 분석
+
+`new SmsSender()`가 적힌 곳은 `sender()` 한 군데뿐이다. 그 몸통으로 가는 길은 셋이다: `orderService()` 안의 `sender()`, `paymentService()` 안의 `sender()`, 컨테이너가 `sender` 빈을 만들려고 직접 부르는 `sender()`.
+
+| 컨테이너가 부른 것 | `@Configuration` 있음 (대리 클래스) | 없음 (라이트 모드) |
+|---|---|---|
+| `orderService()` 안의 `sender()` | 대리 클래스가 가로챔 → 창고에 없음 → 원래 메서드 1번 실행 → 창고에 넣음 (#1) | 원래 메서드 → #1 (창고엔 안 들어감, `OrderService` 필드에만) |
+| `paymentService()` 안의 `sender()` | 가로챔 → 창고의 #1을 줌 | 원래 메서드 → #2 (`PaymentService` 필드에만) |
+| `sender()` (빈 자체) | 창고에 이미 있음 → 건너뜀 | 원래 메서드 → #3 (이것만 창고에) |
+| 합계 | **1** | **3** |
+
+- **창고(싱글톤 레지스트리)는 컨테이너가 지킨다.** 컨테이너는 `@Bean` 메서드를 이름당 한 번만 부르고 **return 값만** 창고에 넣는다. `getBean`은 꺼내기만 하므로 `@Configuration`이 없어도 `order1 == order2`.
+- **`@Bean` 메서드끼리의 호출은 대리 클래스가 지킨다.** `@Configuration`이 있으면 스프링이 설정 클래스를 상속한 CGLIB 대리 클래스로 바꿔치기하고, 그 `sender()`가 창고부터 확인한다. 없으면 평범한 자바 메서드 호출이라 부를 때마다 `new`.
+- 설계도(`beanDefinitionMap`)는 둘 다 똑같이 네 개다. 달라지는 것은 창고의 `notifierFactory`가 대리 객체냐 원래 객체냐 하나뿐이다.
+- 위험: 실행 ②는 오류 없이 돈다. 하나여야 할 객체(연결 풀·캐시)라면 조용히 셋이 생기는 버그가 된다.
+
+### 리뷰에서 놓친 것 (누적 기록)
+
+- 판정이 질문과 다른 것을 쟀다: "같은 객체인가"를 `equals`로 판정 → `==`로 고침.
+- 요구사항의 출력 항목(`order1 == order2` 값, 생성 횟수)을 빠뜨림.
+- P3를 셀 때 컨테이너가 `sender` 빈을 직접 만드는 몫을 빼고 셌다 (서비스 둘이 부르는 것만 셈).
+
+### 일지 (본인)
+
+P3 2번 예측 → 실제 3번. `@Configuration`이 없어서 `SmsSender`는 매번 호출되어 3번이 된다.
+
+**2번으로 추측했지만 3번인 이유**
+
+- 2번이라고 본 근거: `sender()`를 부르는 곳을 `orderService()`와 `paymentService()` **두 군데만** 셌다.
+- 빠뜨린 것: 컨테이너는 `@Bean` 메서드마다 빈을 하나씩 만든다. 그래서 `sender` 빈을 만들려고 `sender()`를 **직접 한 번 더** 부른다.
+- 대리 클래스가 없으니 세 번 모두 원래 메서드(`new SmsSender()`)가 실행된다 → #1, #2, #3.
+- 셋 중 **창고에 들어간 것은 #3 하나뿐**이다. 컨테이너는 메서드의 return 값만 창고에 넣는다. #1·#2는 `OrderService`·`PaymentService`의 필드 안에만 있고, 컨테이너는 그 존재를 모른다.
+- `@Configuration`이 있으면 대리 클래스가 `sender()`를 가로채 창고부터 확인하므로, 원래 메서드는 처음 한 번만 실행된다 → 1개.
+
+**컨텍스트 내부 구조**
+
+```
+AnnotationConfigApplicationContext  (context 변수)
+ └ DefaultListableBeanFactory        (창고 관리자)
+     │
+     ├ beanDefinitionMap   설계도 — 무엇을 어떻게 만들지  (@Configuration 있든 없든 같은 네 장)
+     │    notifierFactory → NotifierFactory 클래스로 만든다
+     │    orderService    → notifierFactory 빈의 orderService()로 만든다
+     │    paymentService  → notifierFactory 빈의 paymentService()로 만든다
+     │    sender          → notifierFactory 빈의 sender()로 만든다
+     │
+     └ singletonObjects    창고 — 완성된 빈, 이름당 하나
+          notifierFactory → 있음: NotifierFactory$$EnhancerBySpringCGLIB (대리 객체, 빈 팩토리를 필드로 물고 있음)
+                            없음: NotifierFactory (원래 객체)
+          orderService    → OrderService   (필드에 있음: #1 / 없음: #1)
+          paymentService  → PaymentService (필드에 있음: #1 / 없음: #2)
+          sender          → 있음: #1 / 없음: #3
+```
+
+- 컴파일: `@Configuration`·`@Bean`은 `.class`에 표시로만 남는다(`@Retention(RUNTIME)`이라 실행 중 리플렉션으로 읽힘).
+- 컨텍스트 생성: 표시를 읽어 설계도를 만들고 → `@Configuration`이면 설정 클래스를 대리 클래스로 바꿔치기하고 → 싱글톤 빈을 미리 다 만들어 창고에 넣는다.
+- `getBean`: 창고에서 꺼내기만 한다. 그래서 `@Configuration`이 없어도 `order1 == order2`.
+- 한 줄: **`order1 == order2`는 창고가 지키고, `SmsSender`가 1개인 건 대리 클래스가 지킨다.**
 
 ## 다음 / Next
 
-- 11번 `spring/toby_01_dao_separation`에서 같은 네 단계를 실제 DB 연결(UserDao)로 해 본다.
 - ⑤ 팩토리 단계는 추가했다 (2026-12-10).
-- 토비 1.5를 읽은 뒤, 같은 팩토리에 `@Configuration`·`@Bean`을 붙여 스프링 컨테이너로 돌리는 ⑥을 추가할 수 있다. 확인할 것: 같은 이름으로 두 번 꺼낸 서비스가 같은 객체인가, `sender()`가 몇 번 불리는가.
+- ⑥ 스프링 컨테이너 단계는 2026-12-15 회사에서 실행했다.
+- 다음: 토비 1.6 싱글톤 레지스트리 — 싱글톤 빈에 상태(필드)를 두면 여러 스레드에서 무엇이 깨지나.
