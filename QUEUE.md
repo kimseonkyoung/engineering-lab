@@ -4,6 +4,8 @@
 
 2026-12-14 개편: 이직 실험과 AI 엔지니어링 실험(가닥 F)을 하나의 대기열로 합쳤다. 회사 실험 칸은 **이직 2 : AI 1**로 섞는다. 이직 지원 기간(2027년 2~5월)에 면접 변별점 실험이 끊기지 않게 하기 위해서다.
 
+2026-12-16 추가: 논문 리딩에서 나온 실험 후보 중 `adaptive_concurrency_limit`(학회 후보 25번)을 S3 바로 뒤(14번)에 넣었다. S3에서 만든 p99 측정 코드를 그대로 쓰기 위해서다. 이 한 곳만 이직 실험이 셋 연달아 온다.
+
 2026-12-15 추가: 네티 실험 N1·N2를 보안 세 건(5·6·8) 바로 뒤에 넣었다. 목적은 네티 내부 이해(2월 첫 오픈소스 기여가 네티 이슈 검증)와 이직 면접 재료. N2 앞에 `bytebuffer_states`를 당겨 JDK 버퍼 → 네티 버퍼 순서로 읽게 했다. 나머지는 순번만 밀렸다.
 
 ## 회사 실험 칸 (JDK 8 + Eclipse, 한 번에 30~40분)
@@ -25,32 +27,34 @@
 | 11 | □ | `java/bytebuffer_states` | 이직 | E7 | `flip`·`compact`·`clear`에서 위치·한계가 어떻게 움직이나 (N2 준비) |
 | 12 | □ | `netty/bytebuf_refcount` ★ (N2) | 이직·기여 | E7·A3 | `ByteBuf`는 왜 읽기·쓰기 위치가 둘이고, 참조 수를 안 내리면 누수 탐지기가 무엇을 찍나 |
 | 13 | □ | `ai/batching_latency` (S3) | AI | F3 | 묶음 크기·대기 한도와 처리량·p99 |
-| 14 | □ | `java/classloader_identity` | 이직 | D1 | 같은 `.class`를 로더 둘로 올리면 왜 캐스팅이 깨지나 |
-| 15 | □ | `java/lambda_indy` | 이직 | D2 | 람다는 왜 `invokedynamic`인가 |
-| 16 | □ | `ai/tiny_model_training` (M1) | AI | F4 | 학습 반복·손실·과적합을 코드로 보기 |
-| 17 | □ | `java/reflection_cost` | 이직 | D3 | `Method.invoke`는 1회와 1만 회에서 왜 비용이 다른가 |
-| 18 | □ | `java/jit_compilation_log` | 이직 | D4 | 뜨거운 코드 판정과 OSR |
-| 19 | □ | `ai/model_memory_estimate` (M2) | AI | F6 | 모델 정보로 계산한 메모리가 실제와 맞나 |
-| 20 | □ | `java/double_checked_locking` | 이직 | D6 | `volatile` 없는 이중 검사 잠금은 왜 깨지나 |
-| 21 | □ | `java/hashmap_internals` × 2회 | 이직 | E1 | 리사이즈·트리화·노드 크기 |
-| 22 | □ | `ai/quantization_int8` (M3) | AI | F4 | 8비트로 줄이면 크기와 정확도가 얼마나 바뀌나 |
-| 23 | □ | `java/fail_fast_iterator` | 이직 | E2 | `ConcurrentModificationException`은 무엇을 세나 |
-| 24 | □ | `java/type_erasure` | 이직 | E5 | 제네릭 타입은 런타임에 어떻게 사라지나 |
-| 25 | □ | `java/gc_generations` | 이직 | D5 | 짧게·오래 사는 객체가 GC 로그에서 어떻게 다르나 |
-| 26 | □ | `java/stream_laziness` | 이직 | E6 | 중간 연산은 언제 실행되나 |
-| 27 | □ | `java/instrument_agent` × 2회 | 이직 | D7 | 로딩 시점에 클래스를 바꾸면 무엇이 가능한가 |
-| 28 | □ | `spring/self_invocation` | 이직 | C6 | 자기 호출에는 왜 프록시가 안 걸리나 (토비 6장 뒤) |
+| 14 | □ | `java/adaptive_concurrency_limit` ★ (학회 후보 25) | 이직·연구 | A4 | 느린 외부 호출이 갑자기 10배 느려질 때, 고정 한도와 대기열 기반 한도 중 누가 p99·거절률을 지키고 더 빨리 회복하나 (S3의 지연 측정 코드 재사용) |
+| 15 | □ | `java/classloader_identity` | 이직 | D1 | 같은 `.class`를 로더 둘로 올리면 왜 캐스팅이 깨지나 |
+| 16 | □ | `java/lambda_indy` | 이직 | D2 | 람다는 왜 `invokedynamic`인가 |
+| 17 | □ | `ai/tiny_model_training` (M1) | AI | F4 | 학습 반복·손실·과적합을 코드로 보기 |
+| 18 | □ | `java/reflection_cost` | 이직 | D3 | `Method.invoke`는 1회와 1만 회에서 왜 비용이 다른가 |
+| 19 | □ | `java/jit_compilation_log` | 이직 | D4 | 뜨거운 코드 판정과 OSR |
+| 20 | □ | `ai/model_memory_estimate` (M2) | AI | F6 | 모델 정보로 계산한 메모리가 실제와 맞나 |
+| 21 | □ | `java/double_checked_locking` | 이직 | D6 | `volatile` 없는 이중 검사 잠금은 왜 깨지나 |
+| 22 | □ | `java/hashmap_internals` × 2회 | 이직 | E1 | 리사이즈·트리화·노드 크기 |
+| 23 | □ | `ai/quantization_int8` (M3) | AI | F4 | 8비트로 줄이면 크기와 정확도가 얼마나 바뀌나 |
+| 24 | □ | `java/fail_fast_iterator` | 이직 | E2 | `ConcurrentModificationException`은 무엇을 세나 |
+| 25 | □ | `java/type_erasure` | 이직 | E5 | 제네릭 타입은 런타임에 어떻게 사라지나 |
+| 26 | □ | `java/gc_generations` | 이직 | D5 | 짧게·오래 사는 객체가 GC 로그에서 어떻게 다르나 |
+| 27 | □ | `java/stream_laziness` | 이직 | E6 | 중간 연산은 언제 실행되나 |
+| 28 | □ | `java/instrument_agent` × 2회 | 이직 | D7 | 로딩 시점에 클래스를 바꾸면 무엇이 가능한가 |
+| 29 | □ | `spring/self_invocation` | 이직 | C6 | 자기 호출에는 왜 프록시가 안 걸리나 (토비 6장 뒤) |
 ## 집 칸 (회사 순서와 따로 감)
 
 | 순서 | 실험 | 마디 | 비고 |
 |---|---|---|---|
 | 1 | `spring/toby_01_notifier_steps` 6단계 → 1.6 싱글톤 | C1 | 진행 중 |
 | 2 | 옛 사본에서 살린 실험 3개 검수 | C1·A2 | 상속·다형성 함정, `ReentrantLock` 대기 상태, 상속 대 인터페이스 |
-| 3 | 파이썬 대조: S1 → S2 2부(임베딩·혼합 검색) → M1 → M2 → M3 | F1~F6 | 자바 결과를 라이브러리 결과와 맞춰 봄. 복제가 아니라 검산 |
-| 4 | 하네스 클라우드 줄: H0 → H1 → H3 → H4 → H2 | B2·B4 | 미니 PC 클로드 코드. 하네스 책 완독·깃시브 0.1판 뒤 |
-| 5 | M4 `ai/char_transformer` → M5 `ai/local_llm_inference` → M6 `ai/qlora_finetune` | F4~F6 | 여름방학. M5는 미니 PC CPU와 데스크톱 그래픽카드 비교 |
-| 6 | 하네스 로컬 줄: H1~H7을 로컬 모델(젬마·큐웬)로 | B2·B4 | M5 뒤 |
-| 7 | 내부 해석: I1 `ai/interp_logit_lens` → I2 `ai/interp_activation_patching` → I3 `ai/interp_scale_compare` | B5 | M4·M5 뒤, 데스크톱 그래픽카드(8GB). 2027년 안에 이어서 진행 |
+| 3 | `database/sqlite_lock_vs_contention` (학회 후보 15) → `database/hedge_or_wait` (학회 후보 24) | A2·A4 | **첫 파이썬 실험**. 표준 라이브러리 `sqlite3`만. 읽기 지연이 잠금 때문인지 자원 경쟁 때문인지 일지 모드(기본 대 WAL)로 가른다. 24번은 15번의 결과로 "잠기면 복제할지 기다릴지"를 비교 |
+| 4 | 파이썬 대조: S1 → S2 2부(임베딩·혼합 검색) → M1 → M2 → M3 | F1~F6 | 자바 결과를 라이브러리 결과와 맞춰 봄. 복제가 아니라 검산 |
+| 5 | 하네스 클라우드 줄: H0 → H1 → H3 → H4 → H2 | B2·B4 | 미니 PC 클로드 코드. 하네스 책 완독·깃시브 0.1판 뒤. H0 과제 세트는 CheckList의 세 가지 행동 테스트(최소 기능·불변·방향)로 짠다 |
+| 6 | M4 `ai/char_transformer` → M5 `ai/local_llm_inference` → M6 `ai/qlora_finetune` | F4~F6 | 여름방학. M4는 세 단계: ① 벤지오식 작은 신경망 언어 모델(글자 단위, 임베딩이 학습되는 것 확인) ② 셀프 어텐션 손계산(작은 행렬로 Q·K·V, 논문 그림 2와 대조) ③ 미니 트랜스포머. M5는 미니 PC CPU와 데스크톱 그래픽카드 비교 |
+| 7 | 하네스 로컬 줄: H1~H7을 로컬 모델(젬마·큐웬)로 | B2·B4 | M5 뒤 |
+| 8 | 내부 해석: I1 `ai/interp_logit_lens` → I2 `ai/interp_activation_patching` → I3 `ai/interp_scale_compare` → I4 `ai/detour_test` (우회 테스트, M4의 미니 트랜스포머를 작은 상태 기계 데이터로 학습시켜 무작위 우회 뒤 유효 비율 측정) | B5 | M4·M5 뒤, 데스크톱 그래픽카드(8GB). 2027년 안에 이어서 진행. I5 프로빙·개입(공개 오셀로 모델에 선형 탐침)은 석사 중 방학 |
 | 흥미 | `ai/ngram_entropy`, `java/thread_lifecycle` | F5·A1 | 여유가 있을 때 |
 
 ## 하네스 실험 운영 규칙
@@ -65,9 +69,9 @@
 ## 제약
 
 - 회사 실험은 JDK 8 + Eclipse. "× 2회"는 이틀로 나눈다. 회사 PC에는 파이썬이 없으므로 AI 실험도 회사에서는 자바로 한다.
-- 묶음 안 순서 유지: 1→2→3, 5→6→8, 9→12(N1→N2), 11→12(JDK 버퍼 → 네티 버퍼), 14→15→17→24, 21→23. 6번(`token_refresh_race`)은 3번(조건 변수) 뒤면 된다(동기화 A2만 필요. 옛 대기열의 "동시성 1~10번 뒤" 조건을 완화).
+- 묶음 안 순서 유지: 1→2→3, 5→6→8, 9→12(N1→N2), 11→12(JDK 버퍼 → 네티 버퍼), 13→14(S3 → 한도 조정), 15→16→18→25, 22→24. 6번(`token_refresh_race`)은 3번(조건 변수) 뒤면 된다(동기화 A2만 필요. 옛 대기열의 "동시성 1~10번 뒤" 조건을 완화).
 - AI 실험은 『AI 엔지니어링』을 해당 장까지 읽은 뒤에 한다 (M0 2장, S1 3·4장, S2 6장, S3 9장).
-- 28번은 토비 6장 진도에 묶인다.
+- 29번은 토비 6장 진도에 묶인다.
 - 네티 실험은 회사에 있는 네티(4.1, JDK 8)로 공부·실험만 한다. 네티 저장소 작업·PR·댓글은 집에서만. 회사 코드와 회사에서 본 결함은 실험 기록에 넣지 않는다. 서버·클라이언트는 같은 PC의 루프백(127.0.0.1)으로만 돈다.
 - 밀릴 때는 순번만 뒤로 민다. 건너뛰지 않는다.
 - 옛 11번(`toby_01_dao_separation`)은 알림 발송 1~6단계 실습으로 흡수했다.
