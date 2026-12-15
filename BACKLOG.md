@@ -16,6 +16,8 @@ Pick one when there's nothing new to test. Remove the line once done and add it 
 
 ## java/
 
+- [ ] `java/thread_lifecycle` — `start()`하면 OS 스레드가 정말 생기나, 스레드 덤프와 OS 프로세스 뷰에서 같은 스레드를 찾을 수 있나 *(A1, 2026-12-16 대기열에서 내림: 첫 파이썬 실험 두 개를 넣는 대신)*
+
 - [ ] 인터럽트: `sleep`·`acquire`·`tryAcquire(timeout)`·`wait`·`join`에서 잠든 스레드와 보통 반복문을 도는 스레드에 각각 `interrupt()`를 보내면 무엇이 다른가 — 깨어나는 시간, 예외 발생 여부, 깃발(`isInterrupted`) 상태, `catch`에서 깃발을 다시 세우지 않으면 스레드 풀 `shutdownNow()`가 멈추지 못하는가 *(A1, semaphore_throttle 후속, 김영한 고급 1편 3절)* → `java/thread_interrupt`
 - [ ] `fair` 실행 중 `jcmd <PID> Thread.print`로 대기 스레드가 `WAITING (parking)` 상태인지 확인 → `java/reentrantlock_state` *(lock_implementations 후속, 락 심화 L-3)*
 - [ ] 같은 스레드가 `SpinLock`을 두 번 잡으면 어떻게 되는가? `ReentrantLock`은? (재진입) *(lock_implementations 후속)*
@@ -49,4 +51,5 @@ Pick one when there's nothing new to test. Remove the line once done and add it 
 
 > AI 실험은 2026-12-14에 가닥 F(AI 엔지니어링)로 정리해 [`QUEUE.md`](QUEUE.md)와 [`CONCEPTS.md`](CONCEPTS.md)의 F1~F6로 옮겼다. 실험 원칙: 로컬 JDK로 직접 구현 → 작은 예제 손계산으로 검산 → 집에서 파이썬 라이브러리 결과와 대조.
 
+- [ ] `ai/ngram_entropy` — 문맥이 길수록 다음 글자 엔트로피가 줄어드나, 한글 대 영어 (섀넌 1951) *(F5, 2026-12-16 대기열에서 내림: M4 ①단계 신경망 언어 모델이 같은 물음을 다룸)*
 - [ ] 비밀번호 저장: 빠른 해시와 느린 해시(PBKDF2)의 한 번 계산 비용 차이와 그것이 왜 방어가 되나, 비교는 왜 상수 시간이어야 하나 *(B3, 면접 질문 목록 밖이라 보류)* → `security/password_hashing`
