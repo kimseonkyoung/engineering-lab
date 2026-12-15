@@ -4,6 +4,8 @@
 
 2026-12-14 개편: 이직 실험과 AI 엔지니어링 실험(가닥 F)을 하나의 대기열로 합쳤다. 회사 실험 칸은 **이직 2 : AI 1**로 섞는다. 이직 지원 기간(2027년 2~5월)에 면접 변별점 실험이 끊기지 않게 하기 위해서다.
 
+2026-12-15 추가: 네티 실험 N1·N2를 보안 세 건(5·6·8) 바로 뒤에 넣었다. 목적은 네티 내부 이해(2월 첫 오픈소스 기여가 네티 이슈 검증)와 이직 면접 재료. N2 앞에 `bytebuffer_states`를 당겨 JDK 버퍼 → 네티 버퍼 순서로 읽게 했다. 나머지는 순번만 밀렸다.
+
 ## 회사 실험 칸 (JDK 8 + Eclipse, 한 번에 30~40분)
 
 | 순번 | 상태 | 실험 | 줄 | 마디 | 핵심 질문 |
@@ -18,25 +20,26 @@
 | 6 | □ | `security/token_refresh_race` ★ | 이직 | B3·A2 | 같은 리프레시 토큰으로 동시 갱신하면 둘 다 성공하나 |
 | 7 | □ | `ai/eval_sample_size` (S1) | AI | F1 | 몇 문항이면 두 답변기의 차이를 믿나 |
 | 8 | □ | `security/policy_engine_mini` | 이직 | B3·C6 | 역할 기반과 속성 기반 검사를 바꿔 끼우면 무엇이 달라지나 |
-| 9 | □ | `java/classloader_identity` | 이직 | D1 | 같은 `.class`를 로더 둘로 올리면 왜 캐스팅이 깨지나 |
+| 9 | □ | `netty/event_loop_blocking` ★ (N1) | 이직·기여 | A3 | 이벤트 루프 스레드 1개에서 한 채널이 블로킹하면 다른 채널은 얼마나 늦어지나, 별도 실행기 그룹으로 떼면 어떻게 되나 |
 | 10 | □ | `ai/retrieval_recall` 1부 (S2) | AI | F2 | 청크 크기와 키워드 검색(TF-IDF·BM25) 재현율 |
-| 11 | □ | `java/lambda_indy` | 이직 | D2 | 람다는 왜 `invokedynamic`인가 |
-| 12 | □ | `java/reflection_cost` | 이직 | D3 | `Method.invoke`는 1회와 1만 회에서 왜 비용이 다른가 |
+| 11 | □ | `java/bytebuffer_states` | 이직 | E7 | `flip`·`compact`·`clear`에서 위치·한계가 어떻게 움직이나 (N2 준비) |
+| 12 | □ | `netty/bytebuf_refcount` ★ (N2) | 이직·기여 | E7·A3 | `ByteBuf`는 왜 읽기·쓰기 위치가 둘이고, 참조 수를 안 내리면 누수 탐지기가 무엇을 찍나 |
 | 13 | □ | `ai/batching_latency` (S3) | AI | F3 | 묶음 크기·대기 한도와 처리량·p99 |
-| 14 | □ | `java/jit_compilation_log` | 이직 | D4 | 뜨거운 코드 판정과 OSR |
-| 15 | □ | `java/double_checked_locking` | 이직 | D6 | `volatile` 없는 이중 검사 잠금은 왜 깨지나 |
+| 14 | □ | `java/classloader_identity` | 이직 | D1 | 같은 `.class`를 로더 둘로 올리면 왜 캐스팅이 깨지나 |
+| 15 | □ | `java/lambda_indy` | 이직 | D2 | 람다는 왜 `invokedynamic`인가 |
 | 16 | □ | `ai/tiny_model_training` (M1) | AI | F4 | 학습 반복·손실·과적합을 코드로 보기 |
-| 17 | □ | `java/hashmap_internals` × 2회 | 이직 | E1 | 리사이즈·트리화·노드 크기 |
-| 18 | □ | `java/fail_fast_iterator` | 이직 | E2 | `ConcurrentModificationException`은 무엇을 세나 |
+| 17 | □ | `java/reflection_cost` | 이직 | D3 | `Method.invoke`는 1회와 1만 회에서 왜 비용이 다른가 |
+| 18 | □ | `java/jit_compilation_log` | 이직 | D4 | 뜨거운 코드 판정과 OSR |
 | 19 | □ | `ai/model_memory_estimate` (M2) | AI | F6 | 모델 정보로 계산한 메모리가 실제와 맞나 |
-| 20 | □ | `java/type_erasure` | 이직 | E5 | 제네릭 타입은 런타임에 어떻게 사라지나 |
-| 21 | □ | `java/gc_generations` | 이직 | D5 | 짧게·오래 사는 객체가 GC 로그에서 어떻게 다르나 |
+| 20 | □ | `java/double_checked_locking` | 이직 | D6 | `volatile` 없는 이중 검사 잠금은 왜 깨지나 |
+| 21 | □ | `java/hashmap_internals` × 2회 | 이직 | E1 | 리사이즈·트리화·노드 크기 |
 | 22 | □ | `ai/quantization_int8` (M3) | AI | F4 | 8비트로 줄이면 크기와 정확도가 얼마나 바뀌나 |
-| 23 | □ | `java/stream_laziness` | 이직 | E6 | 중간 연산은 언제 실행되나 |
-| 24 | □ | `java/bytebuffer_states` | 이직 | E7 | `flip`·`compact`·`clear`에서 위치·한계가 어떻게 움직이나 |
-| 25 | □ | `java/instrument_agent` × 2회 | 이직 | D7 | 로딩 시점에 클래스를 바꾸면 무엇이 가능한가 |
-| 26 | □ | `spring/self_invocation` | 이직 | C6 | 자기 호출에는 왜 프록시가 안 걸리나 (토비 6장 뒤) |
-
+| 23 | □ | `java/fail_fast_iterator` | 이직 | E2 | `ConcurrentModificationException`은 무엇을 세나 |
+| 24 | □ | `java/type_erasure` | 이직 | E5 | 제네릭 타입은 런타임에 어떻게 사라지나 |
+| 25 | □ | `java/gc_generations` | 이직 | D5 | 짧게·오래 사는 객체가 GC 로그에서 어떻게 다르나 |
+| 26 | □ | `java/stream_laziness` | 이직 | E6 | 중간 연산은 언제 실행되나 |
+| 27 | □ | `java/instrument_agent` × 2회 | 이직 | D7 | 로딩 시점에 클래스를 바꾸면 무엇이 가능한가 |
+| 28 | □ | `spring/self_invocation` | 이직 | C6 | 자기 호출에는 왜 프록시가 안 걸리나 (토비 6장 뒤) |
 ## 집 칸 (회사 순서와 따로 감)
 
 | 순서 | 실험 | 마디 | 비고 |
@@ -57,13 +60,15 @@
 - 모든 실험에 통과율과 함께 토큰 수와 걸린 시간을 기록한다.
 - API 키·개인 경로가 세션 기록에 섞이지 않게 커밋 전에 걸러 낸다(H0에서 거르는 단계를 같이 만든다).
 - 미니 PC 에이전트로 돌리는 실험에는 형식 끝에 **호출 점검**(불린 스킬을 시험표와 대조)을 붙인다.
+- 확장 경로(2026-12-15): 멀티 모델 하네스(라우터·검증·재시도·실행 기록)는 새 프로젝트로 시작하지 않는다. H0 실험대 → H1~H4 클라우드 줄 → M5 뒤 로컬 줄로 자라게 하고, 실험대가 커져 라우터가 필요해지면 별도 오픈소스 저장소로 분리하며 관문 프록시(카르만)와 합칠지 판단한다. 연구 질문: "잘 설계된 하네스의 소형 로컬 모델이 기본 설정의 대형 모델을 어디까지 따라잡나".
 
 ## 제약
 
 - 회사 실험은 JDK 8 + Eclipse. "× 2회"는 이틀로 나눈다. 회사 PC에는 파이썬이 없으므로 AI 실험도 회사에서는 자바로 한다.
-- 묶음 안 순서 유지: 1→2→3, 5→6→8, 9→11→12→20, 17→18. 6번(`token_refresh_race`)은 3번(조건 변수) 뒤면 된다(동기화 A2만 필요. 옛 대기열의 "동시성 1~10번 뒤" 조건을 완화).
+- 묶음 안 순서 유지: 1→2→3, 5→6→8, 9→12(N1→N2), 11→12(JDK 버퍼 → 네티 버퍼), 14→15→17→24, 21→23. 6번(`token_refresh_race`)은 3번(조건 변수) 뒤면 된다(동기화 A2만 필요. 옛 대기열의 "동시성 1~10번 뒤" 조건을 완화).
 - AI 실험은 『AI 엔지니어링』을 해당 장까지 읽은 뒤에 한다 (M0 2장, S1 3·4장, S2 6장, S3 9장).
-- 26번은 토비 6장 진도에 묶인다.
+- 28번은 토비 6장 진도에 묶인다.
+- 네티 실험은 회사에 있는 네티(4.1, JDK 8)로 공부·실험만 한다. 네티 저장소 작업·PR·댓글은 집에서만. 회사 코드와 회사에서 본 결함은 실험 기록에 넣지 않는다. 서버·클라이언트는 같은 PC의 루프백(127.0.0.1)으로만 돈다.
 - 밀릴 때는 순번만 뒤로 민다. 건너뛰지 않는다.
 - 옛 11번(`toby_01_dao_separation`)은 알림 발송 1~6단계 실습으로 흡수했다.
 - 형식은 스킬 트리 훈련 강도: 예측(P) → 판정 기준(R, 한 줄은 본인이 빈칸으로) → 실행 → 대조 → 일지 한 줄.

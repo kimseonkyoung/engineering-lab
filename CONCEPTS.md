@@ -60,7 +60,14 @@
 | □ | 가시성과 선행 관계 | `volatile` 없는 종료 플래그는 왜 안 멈추나, 락은 왜 값을 전달하나 | `java/visibility_flag` | ①② |
 
 ## A3 I/O와 이벤트 루프
-_마디 도달 시 설계_
+
+네티 실험은 회사의 네티 4.1(JDK 8)로, 루프백 서버·클라이언트만 쓴다. 2월 첫 오픈소스 기여(네티 이슈 검증)의 바탕.
+
+| 상태 | 개념 | 질문 | 실험 | 축 |
+|---|---|---|---|---|
+| □ | 이벤트 루프 블로킹 ★ | 루프 스레드 1개가 채널 여럿을 맡을 때, 한 채널 핸들러가 500ms 블로킹하면 다른 채널의 응답 시간은? 블로킹 핸들러만 별도 `EventExecutorGroup`에 붙이면? | `netty/event_loop_blocking` (N1) | ①③ |
+| □ | `ByteBuf`와 참조 수 ★ | `ByteBuffer`의 `flip` 없이 읽기·쓰기 위치를 따로 두는 이유, `release()`를 빠뜨리면 누수 탐지기(`-Dio.netty.leakDetection.level=paranoid`)가 무엇을 찍나 | `netty/bytebuf_refcount` (N2) | ①③ |
+| □ | 파이프라인 순서 | 인바운드·아웃바운드 핸들러는 어떤 순서로 불리고, `ctx.write`와 `channel.write`는 어디서 출발하나 | `netty/pipeline_order` (후보) | ① |
 
 ## A4 백프레셔와 흐름 제어
 
