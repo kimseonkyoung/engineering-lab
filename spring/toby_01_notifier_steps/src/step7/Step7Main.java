@@ -4,7 +4,7 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-// [과제 1-1] 스코프 애노테이션 import 추가 (org.springframework.context.annotation.Scope)
+import org.springframework.context.annotation.Scope;
 
 /*
  * 단계 7: 싱글톤 레지스트리 · 빈의 상태 · 빈의 스코프 (토비 1.6)
@@ -15,14 +15,18 @@ import org.springframework.context.annotation.Configuration;
  *   - KakaoSender는 뺐다
  *
  * ── 예측 (1.6을 읽은 뒤 · 실행 전, 본인) ──
- * P1. sender 빈을 프로토타입으로 바꾸면, 컨텍스트를 만든 직후 SmsSender는 몇 번 만들어졌나 → ___번
- * P2. 그 뒤 getBean("sender")를 두 번 꺼내면 같은 객체인가                              → ___
- * P3. 싱글톤 OrderService를 스레드 2개가 10만 번씩 부르면 sent는 정확히 200000인가     → ___
+ * P1. sender 빈을 프로토타입으로 바꾸면, 컨텍스트를 만든 직후 SmsSender는 몇 번 만들어졌나 → 2번 (실제 2)
+ * P2. 그 뒤 getBean("sender")를 두 번 꺼내면 같은 객체인가                              → 다름 (실제 false)
+ * P3. 싱글톤 OrderService를 스레드 2개가 10만 번씩 부르면 sent는 정확히 200000인가     → 아니다 (실제 132,512~145,595)
  *
  * ── 판정 기준 ──
  * R1. afterContext == (P1 숫자)
  * R2. (s1 == s2) == (P2)
- * R3. (본인 작성)  ⇔ P3
+ * R3. sent < 200000 ⇔ P3 (본인 작성)
+ * R4. 상태를 없앤 뒤 count[0] + count[1] == 200000 (과제 5)
+ *
+ * 2026-12-16 회사(JDK 8 + 스프링 4.3.25)에서 과제 1~5를 채워 실행했다. 이 파일은 그 결과를 옮긴 것이다.
+ * 상태가 있는 버전(sent 필드)은 README의 2부 표에 결과만 남기고, 코드는 상태를 없앤 최종본이다.
  */
 public class Step7Main {
 
@@ -46,22 +50,38 @@ public class Step7Main {
         System.out.println("getBean 두 번 뒤 SmsSender : " + SmsSender.count);
         System.out.println("s1 == s2                   : " + (s1 == s2));
 
-        // [과제 2] R1, R2 판정 두 줄 (check 사용)
+        check(afterContext == 2, "R1 프로토타입 - 컨텍스트 직후 2개");
+        check(s1 != s2, "R2 프로토타입 - 꺼낼 때마다 새 객체");
 
         // ── 2부: 싱글톤 빈의 상태 (1.6.2) ──
         OrderService order = context.getBean("orderService", OrderService.class);
         QUIET = true;
 
-        // [과제 3] 스레드 2개를 만든다. 각 스레드는 order.complete(RECIPIENT)를 100_000번 부른다.
-        //          두 스레드를 start 한 뒤, 둘 다 join 으로 끝날 때까지 기다린다.
+        int[] count = new int[2];          // 스레드마다 자기 칸만 쓴다 (공유하지 않는 상태)
+
+        Thread t1 = new Thread(() -> {
+            for (int i = 0; i < 100000; i++) {
+                order.complete(RECIPIENT);  // 같이 쓰는 싱글톤 - 바뀌는 필드가 없음
+                count[0]++;
+            }
+        });
+        Thread t2 = new Thread(() -> {
+            for (int i = 0; i < 100000; i++) {
+                order.complete(RECIPIENT);
+                count[1]++;
+            }
+        });
+
+        t1.start();
+        t2.start();
+        t1.join();
+        t2.join();
 
         QUIET = false;
-        System.out.println("sent = " + order.sent + " (기대 200000)");
-
-        // [과제 4] R3 판정 한 줄 (본인 작성)
-
-        // [과제 5] R3가 P3와 다르게 나오면, OrderService를 고쳐 sent가 항상 200000이 되게 한다.
-        //          고친 방법과 그 방법의 대가(느려지나? 무엇을 포기하나?)를 주석 한 줄로 적는다.
+        System.out.println("합계 = " + (count[0] + count[1]) + " (기대 200000)");
+        // check(order.sent < 200000, "R3 경쟁으로 줄어듦");   // 상태가 있던 버전: 143,653 / 132,512 / 145,595
+        check(count[0] + count[1] == 200000, "R4 상태 없는 서비스");
+        // 대가: 도는 도중엔 합계를 볼 곳이 없다. 실시간 합계가 필요하면 공유 카운터와 동시성 제어(AtomicInteger 등)가 다시 필요하다.
     }
 
     static void check(boolean ok, String name) {
@@ -91,7 +111,7 @@ class NotifierFactory {
     }
 
     @Bean
-    // [과제 1-2] 이 빈을 프로토타입으로 만드는 애노테이션 한 줄
+    @Scope("prototype")
     Sender sender() {
         return new SmsSender();
     }
@@ -121,14 +141,12 @@ class SmsSender implements Sender {
 
 class OrderService {
     private final Sender sender;
-    int sent = 0;                       // ← 새로 생긴 상태: 지금까지 보낸 횟수
 
     OrderService(Sender sender) {
         this.sender = sender;
     }
 
-    void complete(String customer) {
-        sent++;
+    void complete(String customer) {     // 상태 없음: 바뀌는 필드가 없다
         sender.send(customer, Step7Main.ORDER_DONE);
     }
 }
