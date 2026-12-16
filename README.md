@@ -59,6 +59,8 @@ cs/
 
 다음에 확인할 질문 후보는 [`BACKLOG.md`](BACKLOG.md)에 모읍니다. / Candidate questions live in [`BACKLOG.md`](BACKLOG.md).
 
+공부 순서(자바·스프링·카프카 사다리)는 [`LADDER.md`](LADDER.md), 실험 순서는 [`QUEUE.md`](QUEUE.md)에 있습니다. / Study ladder in [`LADDER.md`](LADDER.md), experiment order in [`QUEUE.md`](QUEUE.md).
+
 ## 원칙 / Rules
 
 - 실험은 작고 독립적으로 유지합니다. Keep each experiment small and self-contained.
