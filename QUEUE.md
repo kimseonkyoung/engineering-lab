@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|
 | — | ■ | `cs/semaphore_throttle` | 이직 | A2·A4 | 세마포어 초기값과 넘치는 요청의 세 길 |
 | — | ■ | `java/bounded_queue_policy` | 이직 | A4·E3 | 거부 정책은 과부하의 대가를 누구에게 지우나 |
-| 1 | □ | `java/threadpool_params` 닫기 | 이직 | E3 | 코어·큐·최대는 어떤 순서로 작동하나 (3·4단계: 시작 순서, 코어 시간 만료, 무한 큐) |
+| 1 | ■ | `java/threadpool_params` 닫기 | 이직 | E3 | 코어·큐·최대는 어떤 순서로 작동하나 (3·4단계: 시작 순서, 코어 시간 만료, 무한 큐) |
 | 1a | □ | `java/equals_hashcode_contract` (J1) | 이직 | E1·C1 | `equals`만 고치고 `hashCode`를 안 고치면 `HashSet`·`HashMap`에서 무엇이 사라지나, 변하는 필드를 키로 쓰면 어떻게 되나 |
 | 2 | □ | `java/thread_cost` | 이직 | A1 | 스레드 1개의 시간·메모리·스택 비용, 1만 개면 어디서 터지나 |
 | 2a | □ | `java/collection_choice` (J2) | 이직 | E1 | `ArrayList`·`LinkedList`·`ArrayDeque`·`PriorityQueue`·`TreeMap`은 같은 작업에서 왜 속도가 다른가 (중간 삽입, 맨 앞 꺼내기, 정렬 유지) |
