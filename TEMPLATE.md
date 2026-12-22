@@ -53,7 +53,10 @@ What did I actually observe? Paste raw output.
 예상과 무엇이 같고 달랐는가? 다른 부분은 왜 달랐는가?
 What matched or differed from my expectation, and why?
 
-## Next question
+## Hand over
 
-다음에 확인할 것은? (BACKLOG.md로 옮겨도 된다)
-What should I check next? (may move to BACKLOG.md)
+다른 자리에 넘길 것을 한 줄씩 적는다. 없으면 "없음". / One line each; write "none" if empty.
+
+- 실습에 넘길 값 / To the build:
+- 연구에 넘길 질문 / To the research:
+- 다음 실험 / Next experiment (BACKLOG.md로 옮겨도 된다 / may move to BACKLOG.md):

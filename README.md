@@ -55,11 +55,11 @@ cs/
 4. **Experiment** — 어떻게 확인했는가? / How did I test it?
 5. **Result** — 실제로 무엇이 관찰되었는가? / What did I actually observe?
 6. **What I learned** — 예상과 무엇이 같고 달랐는가? / What matched or differed from my expectation?
-7. **Next question** — 다음에 확인할 것은? / What should I check next?
+7. **Hand over** — 실습·연구·다음 실험에 무엇을 넘기는가? / What goes to the build, the research and the next experiment?
 
 다음에 확인할 질문 후보는 [`BACKLOG.md`](BACKLOG.md)에 모읍니다. / Candidate questions live in [`BACKLOG.md`](BACKLOG.md).
 
-공부 순서(자바·스프링·카프카 사다리)는 [`LADDER.md`](LADDER.md), 실험 순서는 [`QUEUE.md`](QUEUE.md)에 있습니다. / Study ladder in [`LADDER.md`](LADDER.md), experiment order in [`QUEUE.md`](QUEUE.md).
+실험·실습·연구를 묶는 다섯 매듭은 [`BLUEPRINT.md`](BLUEPRINT.md) 3절, 공부 순서(자바·스프링·카프카 사다리)는 [`LADDER.md`](LADDER.md), 실험 순서는 [`QUEUE.md`](QUEUE.md)에 있습니다. / The five knots in [`BLUEPRINT.md`](BLUEPRINT.md), study ladder in [`LADDER.md`](LADDER.md), experiment order in [`QUEUE.md`](QUEUE.md).
 
 ## 원칙 / Rules
 
@@ -75,3 +75,5 @@ cs/
 | 2026-10-12 | `cs/` | [lock_implementations](cs/lock_implementations/) | 정확성은 깃발을 CAS로 바꾸느냐로 갈리고, 속도는 기다리는 방식(돌기·재우기·순서 지키기)으로 갈린다 |
 | 2026-11-05 | `cs/` | [semaphore_throttle](cs/semaphore_throttle/) | 세마포어 초기값은 동시 실행 수의 상한, 넘치는 요청은 기다리거나·버려지거나·잠깐 기다리다 버려지는 세 길뿐 — 처리량이 높은 쪽이 좋은 쪽이 아니다 |
 | 2026-11-10 | `java/` | [bounded_queue_policy](java/bounded_queue_policy/) | 거부 정책은 과부하의 대가를 누구에게 지울지(넣는 쪽·새 일·오래된 일) 고르는 것이고, 대기열이 무한이면 정책은 불리지 않고 대가가 지연으로 숨는다 |
+| 2026-12-18 | `java/` | [threadpool_params](java/threadpool_params/) | 풀은 대기열의 `offer`가 실패해야 최대 수로 늘어난다 — 대기열 종류가 풀의 성격을 정하고, 매개변수는 요구사항에서 거꾸로 계산한다 |
+| 2026-12-19 | `java/` | [equals_hashcode_contract](java/equals_hashcode_contract/) | `equals`가 참이면 `hashCode`도 같아야 한다 — 둘은 같은 불변 필드로 함께 재정의한다 |

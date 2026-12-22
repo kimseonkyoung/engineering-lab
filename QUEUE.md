@@ -2,6 +2,8 @@
 
 순서와 내용은 기술 과외에서 정하고, 날짜는 일정 담당이 주간 상황판에 붙인다. 이 문서에는 날짜를 적지 않는다. 끝난 실험은 `■`로 바꾸고 [`CONCEPTS.md`](CONCEPTS.md) 카드를 채운다.
 
+2026-12-23 매듭 개편: 실험·실습·연구를 다섯 매듭으로 묶었다([`BLUEPRINT.md`](BLUEPRINT.md) 3절). 표에 매듭 칸을 더했다. 순번은 그대로다. 바뀐 것은 셋이다. ① S3(13번)에 들어 있던 지연 측정 코드를 **부하 측정기**로 떼어 9번 앞(8a)에 먼저 만든다. ② 14번은 순번이 아니라 **미니 톰캣 ③단계**에 묶는다. ③ 집 칸의 M4~M6과 하네스 로컬 줄은 가을 이후로 미루고, 그 앞에 **미니 하네스**를 둔다.
+
 2026-12-16 사다리 개편: 강의·책 순서와 이직 구간은 [`LADDER.md`](LADDER.md)에 있다. 회사 실험 칸 비율을 **이직 3 : AI 1**로 바꿨다(회사 AI 과업이 확정될 때까지). 순번은 그대로 두고, AI 실험(4·7·10·13·17·20·23)은 직전 AI 실험 뒤에 이직 실험 세 개를 마쳤을 때 꺼낸다. 자바 사다리 J1·J2용 새 실험 두 개를 1a·2a로 넣었다. 실험은 빼지 않는다.
 
 2026-12-14 개편: 이직 실험과 AI 엔지니어링 실험(가닥 F)을 하나의 대기열로 합쳤다. 회사 실험 칸은 **이직 2 : AI 1**로 섞는다. 이직 지원 기간(2027년 2~5월)에 면접 변별점 실험이 끊기지 않게 하기 위해서다.
@@ -12,41 +14,43 @@
 
 ## 회사 실험 칸 (JDK 8 + Eclipse, 한 번에 30~40분)
 
-| 순번 | 상태 | 실험 | 줄 | 마디 | 핵심 질문 |
-|---|---|---|---|---|---|
-| — | ■ | `cs/semaphore_throttle` | 이직 | A2·A4 | 세마포어 초기값과 넘치는 요청의 세 길 |
-| — | ■ | `java/bounded_queue_policy` | 이직 | A4·E3 | 거부 정책은 과부하의 대가를 누구에게 지우나 |
-| 1 | ■ | `java/threadpool_params` 닫기 | 이직 | E3 | 코어·큐·최대는 어떤 순서로 작동하나 (3·4단계: 시작 순서, 코어 시간 만료, 무한 큐) |
-| 1a | ■ | `java/equals_hashcode_contract` (J1) | 이직 | E1·C1 | `equals`만 고치고 `hashCode`를 안 고치면 `HashSet`·`HashMap`에서 무엇이 사라지나, 변하는 필드를 키로 쓰면 어떻게 되나 |
-| 2 | □ | `java/thread_cost` | 이직 | A1 | 스레드 1개의 시간·메모리·스택 비용, 1만 개면 어디서 터지나 |
-| 2a | □ | `java/collection_choice` (J2) | 이직 | E1 | `ArrayList`·`LinkedList`·`ArrayDeque`·`PriorityQueue`·`TreeMap`은 같은 작업에서 왜 속도가 다른가 (중간 삽입, 맨 앞 꺼내기, 정렬 유지) |
-| 3 | □ | `java/condition_bounded_buffer` | 이직 | E4 | 조건 변수로 유한 버퍼를 만들 때 왜 `while`로 다시 확인하나 |
-| 4 | □ | `ai/temperature_sampling` (M0) | AI | F5 | 온도가 다음 토큰 분포를 어떻게 바꾸나 |
-| 5 | □ | `security/session_vs_token` × 2회 | 이직 | B3 | 세션과 서명 토큰은 위변조·만료·폐기를 어디서 잡나 |
-| 6 | □ | `security/token_refresh_race` ★ | 이직 | B3·A2 | 같은 리프레시 토큰으로 동시 갱신하면 둘 다 성공하나 |
-| 7 | □ | `ai/eval_sample_size` (S1) | AI | F1 | 몇 문항이면 두 답변기의 차이를 믿나 |
-| 8 | □ | `security/policy_engine_mini` | 이직 | B3·C6 | 역할 기반과 속성 기반 검사를 바꿔 끼우면 무엇이 달라지나 |
-| 9 | □ | `netty/event_loop_blocking` ★ (N1) | 이직·기여 | A3 | 이벤트 루프 스레드 1개에서 한 채널이 블로킹하면 다른 채널은 얼마나 늦어지나, 별도 실행기 그룹으로 떼면 어떻게 되나 |
-| 10 | □ | `ai/retrieval_recall` 1부 (S2) | AI | F2 | 청크 크기와 키워드 검색(TF-IDF·BM25) 재현율 |
-| 11 | □ | `java/bytebuffer_states` | 이직 | E7 | `flip`·`compact`·`clear`에서 위치·한계가 어떻게 움직이나 (N2 준비) |
-| 12 | □ | `netty/bytebuf_refcount` ★ (N2) | 이직·기여 | E7·A3 | `ByteBuf`는 왜 읽기·쓰기 위치가 둘이고, 참조 수를 안 내리면 누수 탐지기가 무엇을 찍나 |
-| 13 | □ | `ai/batching_latency` (S3) | AI | F3 | 묶음 크기·대기 한도와 처리량·p99 |
-| 14 | □ | `java/adaptive_concurrency_limit` ★ (학회 후보 25) | 이직·연구 | A4 | 느린 외부 호출이 갑자기 10배 느려질 때, 고정 한도와 대기열 기반 한도 중 누가 p99·거절률을 지키고 더 빨리 회복하나 (S3의 지연 측정 코드 재사용) |
-| 15 | □ | `java/classloader_identity` | 이직 | D1 | 같은 `.class`를 로더 둘로 올리면 왜 캐스팅이 깨지나 |
-| 16 | □ | `java/lambda_indy` | 이직 | D2 | 람다는 왜 `invokedynamic`인가 |
-| 17 | □ | `ai/tiny_model_training` (M1) | AI | F4 | 학습 반복·손실·과적합을 코드로 보기 |
-| 18 | □ | `java/reflection_cost` | 이직 | D3 | `Method.invoke`는 1회와 1만 회에서 왜 비용이 다른가 |
-| 19 | □ | `java/jit_compilation_log` | 이직 | D4 | 뜨거운 코드 판정과 OSR |
-| 20 | □ | `ai/model_memory_estimate` (M2) | AI | F6 | 모델 정보로 계산한 메모리가 실제와 맞나 |
-| 21 | □ | `java/double_checked_locking` | 이직 | D6 | `volatile` 없는 이중 검사 잠금은 왜 깨지나 |
-| 22 | □ | `java/hashmap_internals` × 2회 | 이직 | E1 | 리사이즈·트리화·노드 크기 |
-| 23 | □ | `ai/quantization_int8` (M3) | AI | F4 | 8비트로 줄이면 크기와 정확도가 얼마나 바뀌나 |
-| 24 | □ | `java/fail_fast_iterator` | 이직 | E2 | `ConcurrentModificationException`은 무엇을 세나 |
-| 25 | □ | `java/type_erasure` | 이직 | E5 | 제네릭 타입은 런타임에 어떻게 사라지나 |
-| 26 | □ | `java/gc_generations` | 이직 | D5 | 짧게·오래 사는 객체가 GC 로그에서 어떻게 다르나 |
-| 27 | □ | `java/stream_laziness` | 이직 | E6 | 중간 연산은 언제 실행되나 |
-| 28 | □ | `java/instrument_agent` × 2회 | 이직 | D7 | 로딩 시점에 클래스를 바꾸면 무엇이 가능한가 |
-| 29 | □ | `spring/self_invocation` | 이직 | C6 | 자기 호출에는 왜 프록시가 안 걸리나 (토비 6장 뒤) |
+| 순번 | 상태 | 실험 | 줄 | 마디 | 매듭 | 핵심 질문 |
+|---|---|---|---|---|---|---|
+| — | ■ | `cs/semaphore_throttle` | 이직 | A2·A4 | 한도 | 세마포어 초기값과 넘치는 요청의 세 길 |
+| — | ■ | `java/bounded_queue_policy` | 이직 | A4·E3 | 한도 | 거부 정책은 과부하의 대가를 누구에게 지우나 |
+| 1 | ■ | `java/threadpool_params` 닫기 | 이직 | E3 | 한도 | 코어·큐·최대는 어떤 순서로 작동하나 (3·4단계: 시작 순서, 코어 시간 만료, 무한 큐) |
+| 1a | ■ | `java/equals_hashcode_contract` (J1) | 이직 | E1·C1 | 바닥 | `equals`만 고치고 `hashCode`를 안 고치면 `HashSet`·`HashMap`에서 무엇이 사라지나, 변하는 필드를 키로 쓰면 어떻게 되나 |
+| 2 | □ | `java/thread_cost` | 이직 | A1 | 한도 | 스레드 1개의 시간·메모리·스택 비용, 1만 개면 어디서 터지나 |
+| 2a | □ | `java/collection_choice` (J2) | 이직 | E1 | 바닥 | `ArrayList`·`LinkedList`·`ArrayDeque`·`PriorityQueue`·`TreeMap`은 같은 작업에서 왜 속도가 다른가 (중간 삽입, 맨 앞 꺼내기, 정렬 유지) |
+| 3 | □ | `java/condition_bounded_buffer` | 이직 | E4 | 한도 | 조건 변수로 유한 버퍼를 만들 때 왜 `while`로 다시 확인하나 |
+| 4 | □ | `ai/temperature_sampling` (M0) | AI | F5 | 속 | 온도가 다음 토큰 분포를 어떻게 바꾸나 |
+| 5 | □ | `security/session_vs_token` × 2회 | 이직 | B3 | 경계 | 세션과 서명 토큰은 위변조·만료·폐기를 어디서 잡나 |
+| 6 | □ | `security/token_refresh_race` ★ | 이직 | B3·A2 | 경계 | 같은 리프레시 토큰으로 동시 갱신하면 둘 다 성공하나 |
+| 7 | □ | `ai/eval_sample_size` (S1) | AI | F1 | 명세 | 몇 문항이면 두 답변기의 차이를 믿나 |
+| 8 | □ | `security/policy_engine_mini` | 이직 | B3·C6 | 경계 | 역할 기반과 속성 기반 검사를 바꿔 끼우면 무엇이 달라지나 |
+| 8a | □ | **부하 측정기** (실습) | 이직·연구 | A4·F3 | 한도 | 동시 요청 수를 정해 쏘고 처리량·p50·p95·p99·거절 수를 낸다. 느린 응답을 일부러 만드는 장치를 함께 넣어 13·14번에서 다시 쓴다. 1칸, 13번 몫에서 덜어 옴 |
+| 9 | □ | `netty/event_loop_blocking` ★ (N1) | 이직·기여 | A3 | 한도 | 이벤트 루프 스레드 1개에서 한 채널이 블로킹하면 다른 채널은 얼마나 늦어지나, 별도 실행기 그룹으로 떼면 어떻게 되나 |
+| 10 | □ | `ai/retrieval_recall` 1부 (S2) | AI | F2 | 속 | 청크 크기와 키워드 검색(TF-IDF·BM25) 재현율 |
+| 11 | □ | `java/bytebuffer_states` | 이직 | E7 | 기록 | `flip`·`compact`·`clear`에서 위치·한계가 어떻게 움직이나 (N2 준비) |
+| 12 | □ | `netty/bytebuf_refcount` ★ (N2) | 이직·기여 | E7·A3 | 기록 | `ByteBuf`는 왜 읽기·쓰기 위치가 둘이고, 참조 수를 안 내리면 누수 탐지기가 무엇을 찍나 |
+| 13 | □ | `ai/batching_latency` (S3) | AI | F3 | 한도 | 묶음 크기·대기 한도와 처리량·p99 (8a로 잰다) |
+| 14 | □ | `java/adaptive_concurrency_limit` ★ (학회 후보 25) | 이직·연구 | A4 | 한도 | 느린 외부 호출이 갑자기 10배 느려질 때, 고정 한도와 대기열 기반 한도 중 누가 p99·거절률을 지키고 더 빨리 회복하나 (8a로 재고, 미니 톰캣 ③단계 위에서 돌린다. 한도를 제안하는 쪽은 갈아 끼우고 안전 범위가 마지막에 막는다) |
+| 15 | □ | `java/classloader_identity` | 이직 | D1 | 경계 | 같은 `.class`를 로더 둘로 올리면 왜 캐스팅이 깨지나 |
+| 16 | □ | `java/lambda_indy` | 이직 | D2 | 바닥 | 람다는 왜 `invokedynamic`인가 |
+| 17 | □ | `ai/tiny_model_training` (M1) | AI | F4 | 속 | 학습 반복·손실·과적합을 코드로 보기 |
+| 18 | □ | `java/reflection_cost` | 이직 | D3 | 바닥 | `Method.invoke`는 1회와 1만 회에서 왜 비용이 다른가 |
+| 19 | □ | `java/jit_compilation_log` | 이직 | D4 | 바닥 | 뜨거운 코드 판정과 OSR |
+| 20 | □ | `ai/model_memory_estimate` (M2) | AI | F6 | 속 | 모델 정보로 계산한 메모리가 실제와 맞나 |
+| 21 | □ | `java/double_checked_locking` | 이직 | D6 | 바닥 | `volatile` 없는 이중 검사 잠금은 왜 깨지나 |
+| 22 | □ | `java/hashmap_internals` × 2회 | 이직 | E1 | 바닥 | 리사이즈·트리화·노드 크기 |
+| 23 | □ | `ai/quantization_int8` (M3) | AI | F4 | 속 | 8비트로 줄이면 크기와 정확도가 얼마나 바뀌나 |
+| 24 | □ | `java/fail_fast_iterator` | 이직 | E2 | 바닥 | `ConcurrentModificationException`은 무엇을 세나 |
+| 25 | □ | `java/type_erasure` | 이직 | E5 | 바닥 | 제네릭 타입은 런타임에 어떻게 사라지나 |
+| 26 | □ | `java/gc_generations` | 이직 | D5 | 바닥 | 짧게·오래 사는 객체가 GC 로그에서 어떻게 다르나 |
+| 27 | □ | `java/stream_laziness` | 이직 | E6 | 바닥 | 중간 연산은 언제 실행되나 |
+| 28 | □ | `java/instrument_agent` × 2회 | 이직 | D7 | 경계 | 로딩 시점에 클래스를 바꾸면 무엇이 가능한가 |
+| 29 | □ | `spring/self_invocation` | 이직 | C6 | 경계 | 자기 호출에는 왜 프록시가 안 걸리나 (토비 6장 뒤) |
+
 ## 집 칸 (회사 순서와 따로 감)
 
 2026-12-16 일정 담당 배치: 토비 실습과 옛 실험 검수(1·2번)는 집이 아니라 **회사 실험 칸**에서 한다. 새 실험을 넣을 때는 뺄 실험 하나를 같이 정한다.
@@ -57,11 +61,12 @@
 | 2 | 옛 사본에서 살린 실험 3개 검수 | C1·A2 | 상속·다형성 함정, `ReentrantLock` 대기 상태, 상속 대 인터페이스 |
 | 3 | `database/sqlite_lock_vs_contention` (학회 후보 15) → `database/hedge_or_wait` (학회 후보 24) | A2·A4 | **첫 파이썬 실험**. 표준 라이브러리 `sqlite3`만. 읽기 지연이 잠금 때문인지 자원 경쟁 때문인지 일지 모드(기본 대 WAL)로 가른다. 24번은 15번의 결과로 "잠기면 복제할지 기다릴지"를 비교 |
 | 4 | 파이썬 대조: S1 → S2 2부(임베딩·혼합 검색) → M1 → M2 → M3 | F1~F6 | 자바 결과를 라이브러리 결과와 맞춰 봄. 복제가 아니라 검산 |
-| 5 | 하네스 클라우드 줄: H0 → H1 → H3 → H4 → H2 | B2·B4 | 미니 PC 클로드 코드. 하네스 책 완독·깃시브 0.1판 뒤. H0 과제 세트는 CheckList의 세 가지 행동 테스트(최소 기능·불변·방향)로 짠다 |
-| 6 | M4 `ai/char_transformer` → M5 `ai/local_llm_inference` → M6 `ai/qlora_finetune` | F4~F6 | 여름방학. M4는 세 단계: ① 벤지오식 작은 신경망 언어 모델(글자 단위, 임베딩이 학습되는 것 확인) ② 셀프 어텐션 손계산(작은 행렬로 Q·K·V, 논문 그림 2와 대조) ③ 미니 트랜스포머. M5는 미니 PC CPU와 데스크톱 그래픽카드 비교 |
+| 5 | 하네스 클라우드 줄: H0 → H1 → H3 → H4 → H2 | B2·B4 | 미니 PC 클로드 코드. 하네스 책 완독·깃시브 0.1판 뒤. H0 과제 세트는 CheckList의 세 가지 행동 테스트(최소 기능·불변·방향)로 짠다. **보이는 시험과 숨긴 시험의 통과율 차이**도 함께 잰다. 같은 과제를 한 번이 아니라 여러 번 만들게 해 모두 잰다 |
+| 5a | **미니 하네스** (실습, 경계 매듭) | B2·B3 | 깃시브 0.1판 뒤, 관문 프록시 착수 앞. ① 가짜 모델로 도는 반복 ② 도구 실행 전에 가로채기(허용·거절·보류) ③ 규칙을 에이전트 손이 닿는 곳과 닿지 않는 곳에 두고 우회 비교. 모델이 필요 없어 비용이 들지 않음. 일반 원리만 |
+| 6 | M4 `ai/char_transformer` → M5 `ai/local_llm_inference` → M6 `ai/qlora_finetune` | F4~F6 | **가을 이후**(12/23, 여름방학에서 옮김. 고민: 모델 속을 모른 채 경계만으로 어디까지 믿을 수 있나). 대학원의 신경망 기초 선수 공부와 겹치면 합친다. M4는 세 단계: ① 벤지오식 작은 신경망 언어 모델(글자 단위, 임베딩이 학습되는 것 확인) ② 셀프 어텐션 손계산(작은 행렬로 Q·K·V, 논문 그림 2와 대조) ③ 미니 트랜스포머. M5는 미니 PC CPU와 데스크톱 그래픽카드 비교 |
 | 7 | 하네스 로컬 줄: H1~H7을 로컬 모델(젬마·큐웬)로 | B2·B4 | M5 뒤. 하네스 조건 하나로 **스프링 AI 에이전트 유틸 기반 자바 에이전트 루프**(올라마 연결)를 넣는다 — 실험 중 걸린 작은 문제는 오픈소스 기여 후보 5번으로 넘긴다 |
-| 8 | 내부 해석: I1 `ai/interp_logit_lens` → I2 `ai/interp_activation_patching` → I3 `ai/interp_scale_compare` → I4 `ai/detour_test` (우회 테스트, M4의 미니 트랜스포머를 작은 상태 기계 데이터로 학습시켜 무작위 우회 뒤 유효 비율 측정) | B5 | M4·M5 뒤, 데스크톱 그래픽카드(8GB). 2027년 안에 이어서 진행. I5 프로빙·개입(공개 오셀로 모델에 선형 탐침)은 석사 중 방학 |
-| 9 | 카프카 K1 → K2 → K3 (`kafka/partition_consumer_scaling` → `commit_timing_loss_dup` → `consumer_lag_backpressure`) | A3·A4 | 3구간. 회사 계약 연장 안 되면 K1만(SP3 뒤), 연장되면 K1~K3. 도커로 띄움. [`LADDER.md`](LADDER.md) 4절 |
+| 8 | 내부 해석: I1 `ai/interp_logit_lens` → I2 `ai/interp_activation_patching` → I3 `ai/tracr_quantization` (후보 23의 첫 실험. 풀이 과정을 미리 아는 작은 트랜스포머를 정밀도별로 줄여 어느 단계가 먼저 깨지는지 본다. 피티아 크기 비교는 백로그로 내림) → I4 `ai/detour_test` (우회 테스트, M4의 미니 트랜스포머를 작은 상태 기계 데이터로 학습시켜 무작위 우회 뒤 유효 비율 측정) | B5 | M4·M5 뒤, 데스크톱 그래픽카드(8GB). I5 프로빙·개입(공개 오셀로 모델에 선형 탐침)은 석사 중 방학 |
+| 9 | **미니 카프카** ①② → 카프카 K1 → K2 → K3 (`kafka/partition_consumer_scaling` → `commit_timing_loss_dup` → `consumer_lag_backpressure`) | A3·A4 | 3구간. 회사 계약 연장 안 되면 K1만(SP3 뒤), 연장되면 K1~K3. 도커로 띄움. [`LADDER.md`](LADDER.md) 4절 |
 
 ## 하네스 실험 운영 규칙
 
@@ -76,14 +81,16 @@
 ## 제약
 
 - 회사 실험은 JDK 8 + Eclipse. "× 2회"는 이틀로 나눈다. 회사 PC에는 파이썬이 없으므로 AI 실험도 회사에서는 자바로 한다.
-- 묶음 안 순서 유지: 1→2→3, 5→6→8, 9→12(N1→N2), 11→12(JDK 버퍼 → 네티 버퍼), 13→14(S3 → 한도 조정), 15→16→18→25, 22→24. 6번(`token_refresh_race`)은 3번(조건 변수) 뒤면 된다(동기화 A2만 필요. 옛 대기열의 "동시성 1~10번 뒤" 조건을 완화).
+- 묶음 안 순서 유지: 1→2→3, 5→6→8, 9→12(N1→N2), 11→12(JDK 버퍼 → 네티 버퍼), 8a→9·13·14(같은 자로 잰다), 13→14(S3 → 한도 조정), 15→16→18→25, 22→24. 6번(`token_refresh_race`)은 3번(조건 변수) 뒤면 된다(동기화 A2만 필요. 옛 대기열의 "동시성 1~10번 뒤" 조건을 완화).
 - AI 실험은 『AI 엔지니어링』을 해당 장까지 읽은 뒤에 한다 (M0 2장, S1 3·4장, S2 6장, S3 9장).
-- 29번은 토비 6장 진도에 묶인다.
+- 29번은 토비 6장 진도에 묶인다. 14번은 미니 톰캣 ③단계에 묶인다. 아직 안 됐으면 15번부터 먼저 한다.
+- 9번(N1)은 첫 오픈소스 기여 전에 끝나야 한다. 8a 때문에 늦어지면 8a를 9번 뒤로 보낸다.
+- 미니 톰캣·미니 MVC는 SP2 강의와 함께 회사 칸에서 친다. 만들기 코드를 둘 별도 저장소는 8a를 시작할 때 정한다.
 - 1a는 J1, 2a는 J2 강의 진도에 맞춘다. 1a → 22(`hashmap_internals`) → 24 순서.
 - 네티 실험은 회사에 있는 네티(4.1, JDK 8)로 공부·실험만 한다. 네티 저장소 작업·PR·댓글은 집에서만. 회사 코드와 회사에서 본 결함은 실험 기록에 넣지 않는다. 서버·클라이언트는 같은 PC의 루프백(127.0.0.1)으로만 돈다.
 - 밀릴 때는 순번만 뒤로 민다. 건너뛰지 않는다.
 - 옛 11번(`toby_01_dao_separation`)은 알림 발송 1~6단계 실습으로 흡수했다.
-- 형식은 스킬 트리 훈련 강도: 예측(P) → 판정 기준(R, 한 줄은 본인이 빈칸으로) → 실행 → 대조 → 일지 한 줄.
+- 형식은 스킬 트리 훈련 강도: 예측(P) → 판정 기준(R, 한 줄은 본인이 빈칸으로) → 실행 → 대조 → 일지 한 줄. 닫을 때 세 줄(실습에 넘길 값 / 연구에 넘길 질문 / 다음 실험)을 남긴다.
 
 ## 이직 후
 
