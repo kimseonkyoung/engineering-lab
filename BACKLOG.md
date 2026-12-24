@@ -18,6 +18,7 @@ Pick one when there's nothing new to test. Remove the line once done and add it 
 
 - [ ] `java/thread_lifecycle` — `start()`하면 OS 스레드가 정말 생기나, 스레드 덤프와 OS 프로세스 뷰에서 같은 스레드를 찾을 수 있나 *(A1, 2026-12-16 대기열에서 내림: 첫 파이썬 실험 두 개를 넣는 대신)*
 
+- [ ] 스택이 실제로 차는 모습: 재귀 깊이를 늘리면 스레드 하나의 실제 메모리가 50KB에서 어디까지 오르나, 돌아온 뒤에 다시 줄어드나 *(A1, thread_cost 후속. 고민: 스프링 요청 하나의 호출 깊이는 그중 어디쯤인가)*
 - [ ] 인터럽트: `sleep`·`acquire`·`tryAcquire(timeout)`·`wait`·`join`에서 잠든 스레드와 보통 반복문을 도는 스레드에 각각 `interrupt()`를 보내면 무엇이 다른가 — 깨어나는 시간, 예외 발생 여부, 깃발(`isInterrupted`) 상태, `catch`에서 깃발을 다시 세우지 않으면 스레드 풀 `shutdownNow()`가 멈추지 못하는가 *(A1, semaphore_throttle 후속, 김영한 고급 1편 3절)* → `java/thread_interrupt`
 - [ ] `fair` 실행 중 `jcmd <PID> Thread.print`로 대기 스레드가 `WAITING (parking)` 상태인지 확인 → `java/reentrantlock_state` *(lock_implementations 후속, 락 심화 L-3)*
 - [ ] 같은 스레드가 `SpinLock`을 두 번 잡으면 어떻게 되는가? `ReentrantLock`은? (재진입) *(lock_implementations 후속)*

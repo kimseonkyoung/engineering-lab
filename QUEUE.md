@@ -24,7 +24,7 @@
 | — | ■ | `java/bounded_queue_policy` | 이직 | A4·E3 | 한도 | 거부 정책은 과부하의 대가를 누구에게 지우나 |
 | 1 | ■ | `java/threadpool_params` 닫기 | 이직 | E3 | 한도 | 코어·큐·최대는 어떤 순서로 작동하나 (3·4단계: 시작 순서, 코어 시간 만료, 무한 큐) |
 | 1a | ■ | `java/equals_hashcode_contract` (J1) | 이직 | E1·C1 | 바닥 | `equals`만 고치고 `hashCode`를 안 고치면 `HashSet`·`HashMap`에서 무엇이 사라지나, 변하는 필드를 키로 쓰면 어떻게 되나 |
-| 2 | □ | `java/thread_cost` | 이직 | A1 | 한도 | 스레드 1개의 시간·메모리·스택 비용, 1만 개면 어디서 터지나 |
+| 2 | ■ | [`java/thread_cost`](java/thread_cost/) | 이직 | A1 | 한도 | 스레드 1개의 시간·메모리·스택 비용, 1만 개면 어디서 터지나 |
 | 2a | □ | `java/collection_choice` (J2) | 이직 | E1 | 바닥 | `ArrayList`·`LinkedList`·`ArrayDeque`·`PriorityQueue`·`TreeMap`은 같은 작업에서 왜 속도가 다른가 (중간 삽입, 맨 앞 꺼내기, 정렬 유지) |
 | 3 | □ | `java/condition_bounded_buffer` | 이직 | E4 | 한도 | 조건 변수로 유한 버퍼를 만들 때 왜 `while`로 다시 확인하나 |
 | 4 | □ | [`ai/temperature_sampling`](ai/temperature_sampling/) (M0) | AI | F5 | 속 | 가중치 하나를 바꾸면 출력 확률이 어떻게 움직이고, 같은 변경이 문맥마다 왜 다르게 나오나. 온도는 분포를 어떻게 바꾸나 |

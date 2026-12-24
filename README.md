@@ -77,3 +77,4 @@ cs/
 | 2026-11-10 | `java/` | [bounded_queue_policy](java/bounded_queue_policy/) | 거부 정책은 과부하의 대가를 누구에게 지울지(넣는 쪽·새 일·오래된 일) 고르는 것이고, 대기열이 무한이면 정책은 불리지 않고 대가가 지연으로 숨는다 |
 | 2026-12-18 | `java/` | [threadpool_params](java/threadpool_params/) | 풀은 대기열의 `offer`가 실패해야 최대 수로 늘어난다 — 대기열 종류가 풀의 성격을 정하고, 매개변수는 요구사항에서 거꾸로 계산한다 |
 | 2026-12-19 | `java/` | [equals_hashcode_contract](java/equals_hashcode_contract/) | `equals`가 참이면 `hashCode`도 같아야 한다 — 둘은 같은 불변 필드로 함께 재정의한다 |
+| 2026-12-24 | `java/` | [thread_cost](java/thread_cost/) | 스레드가 비싼 까닭은 만드는 시간(약 0.14ms)보다 개수에 있다 — 스택은 1MB씩 예약되지만 쓴 만큼만 차고, 풀은 그 개수를 묶는다 |
