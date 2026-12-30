@@ -14,12 +14,14 @@
 
 | 칸 | 내용 | 강의 | 실험 |
 |---|---|---|---|
-| J1 객체·상속 | 상속·다형성, 인터페이스, `equals`·`hashCode`, 불변 | 김영한 실전 자바 기본편 | 옛 `inheritance_polymorphism_pitfalls` 검수, 새 `java/equals_hashcode_contract` |
+| J1 객체·상속 | 상속·다형성, 인터페이스, `equals`·`hashCode`, 불변 | 건너뜀(12/23). 기본편은 다형성만 다시 듣고 나머지는 [`점검 문항`](java/basics_check.md)으로 대신 | 옛 `inheritance_polymorphism_pitfalls` 검수, 새 `java/equals_hashcode_contract` |
 | J2 컬렉션 | List·Set·Map 구현 차이, `Comparator`, 덱·우선순위 큐 | 김영한 실전 자바 중급 2편 | 새 `java/collection_choice`, `hashmap_internals`, `fail_fast_iterator` |
 | J3 예외·제네릭 | 예외 설계, 제네릭, 타입 소거 | 김영한 실전 자바 중급 1편(예외) · 중급 2편(제네릭) | `type_erasure` |
 | J4 람다·스트림 | 함수형 인터페이스, 람다의 정체, 지연 실행 | 김영한 실전 자바 고급 3편 | `lambda_indy`, `stream_laziness` |
 | J5 동시성 | 스레드·풀·조건 변수·메모리 가시성 | 김영한 실전 자바 고급 1편 | `thread_cost`, `threadpool_params`, `condition_bounded_buffer`, `double_checked_locking` |
 | J6 JVM·리플렉션 | 클래스 로딩, 리플렉션, JIT, GC, 에이전트 | 김영한 실전 자바 고급 2편, 더 자바 코드 조작 | `classloader_identity`, `reflection_cost`, `jit_compilation_log`, `gc_generations`, `instrument_agent` |
+
+강의는 중급 1편 → 중급 2편 순으로 듣는다(12/23). 그래서 J3의 예외(중급 1편)가 J2보다 먼저 온다.
 
 이펙티브 자바는 J1~J3 뒤에 같은 주제를 다시 훑는 심화용.
 
