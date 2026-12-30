@@ -78,3 +78,4 @@ cs/
 | 2026-12-18 | `java/` | [threadpool_params](java/threadpool_params/) | 풀은 대기열의 `offer`가 실패해야 최대 수로 늘어난다 — 대기열 종류가 풀의 성격을 정하고, 매개변수는 요구사항에서 거꾸로 계산한다 |
 | 2026-12-19 | `java/` | [equals_hashcode_contract](java/equals_hashcode_contract/) | `equals`가 참이면 `hashCode`도 같아야 한다 — 둘은 같은 불변 필드로 함께 재정의한다 |
 | 2026-12-24 | `java/` | [thread_cost](java/thread_cost/) | 스레드가 비싼 까닭은 만드는 시간(약 0.14ms)보다 개수에 있다 — 스택은 1MB씩 예약되지만 쓴 만큼만 차고, 풀은 그 개수를 묶는다 |
+| 2026-12-30 | `java/` | [collection_choice](java/collection_choice/) | 비용은 찾아가는 비용과 옮기는 비용의 합이다 — `LinkedList`는 중간 삽입에서도 `ArrayList`보다 약 13배 느렸고, `PriorityQueue`는 전부 정렬하지 않아서 빠르다 |

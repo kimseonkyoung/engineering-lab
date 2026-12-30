@@ -258,9 +258,16 @@ _A1의 `java/virtual_threads`와 공유._
 | 상태 | 개념 | 질문 | 실험 | 축 |
 |---|---|---|---|---|
 | □ | `HashMap` 구조 ★ | 버킷은 언제 늘어나고(리사이즈), 충돌이 쌓이면 언제 트리가 되나, 노드 하나는 몇 바이트인가(D5 연결) | `java/hashmap_internals` | ①② |
-| □ | `equals`·`hashCode` 계약 | 하나만 재정의하면 맵에서 무슨 일이 생기나, 가변 키를 넣고 바꾸면? | `java/hashcode_contract` | ① |
-| □ | 리스트 두 종류 | `ArrayList` 증가 전략, `LinkedList`가 중간 삽입에서도 느린 이유(캐시 지역성) | `java/list_locality` | ① |
+| ■ | `equals`·`hashCode` 계약 | 하나만 재정의하면 맵에서 무슨 일이 생기나, 가변 키를 넣고 바꾸면? | [`java/equals_hashcode_contract`](java/equals_hashcode_contract/) | ① |
+| □ | 리스트의 증가 전략 | `ArrayList`는 언제 얼마나 늘어나고, 미리 크기를 정하면 무엇이 줄어드나 (중간 삽입과 캐시 지역성은 2a에서 다룸) | `java/list_locality` | ① |
 | □ | 정렬 맵과 LRU | `TreeMap` 레드블랙 트리 깊이, `LinkedHashMap` 접근 순서로 LRU 만들기 | `java/treemap_lru` | ①② |
+
+### 컬렉션 고르기 ■
+- 정의: 같은 일이라도 비용은 찾아가는 비용과 옮기는 비용의 합이고, 자료구조마다 어느 쪽이 비싼지가 다르다.
+- 왜 중요한가: ① "`ArrayList`와 `LinkedList`의 차이"를 외운 답이 아니라 잰 숫자로 설명 / ② 대기열과 작업 순서를 다루는 코드
+- 실험: [`java/collection_choice`](java/collection_choice/) → 맨 앞 꺼내기 10만 번에 `ArrayList` 약 1.1초, `LinkedList` 1ms 안팎. 한가운데 넣기 5만 번에 `ArrayList` 약 0.15초, `LinkedList` 약 1.9초. 작은 것부터 꺼내기 1만 번에 매번 정렬 약 300ms, `PriorityQueue` 약 5ms
+- 재현 조건: Windows, JDK 8. 몇 ms짜리 값은 흔들리므로 우열을 말하지 않음
+- 다음 질문: `HashMap`은 왜 찾아가는 비용이 거의 없나 → `java/hashmap_internals`
 
 ## E2 동시 컬렉션
 
